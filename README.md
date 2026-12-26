@@ -1,6 +1,6 @@
 # MyTracker
 
-[![CI](https://github.com/MiliceMuhate/portifolio/actions/workflows/ci.yml/badge.svg)](https://github.com/MiliceMuhate/portifolio/actions/workflows/ci.yml)
+[![CI](https://gitlab.com/MiliceMuhate/portfolio/badges/main/pipeline.svg)](https://gitlab.com/MiliceMuhate/portfolio/-/pipelines)
 
 Aplicação web de estudo com um **tutor de IA que acompanha a leitura**. Abres um PDF, fazes uma
 pergunta, e o tutor responde a partir da página que estás a ler — e devolve-te uma pergunta, para
@@ -87,8 +87,8 @@ O modo demo corre a app e a API reais com dados fictícios, **sem conta, sem cha
 Precisas de Node 20+ e Python 3.12+.
 
 ```bash
-git clone https://github.com/MiliceMuhate/portifolio.git
-cd portifolio
+git clone https://gitlab.com/MiliceMuhate/portfolio.git
+cd portfolio
 npm ci
 python -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.txt      # Linux / macOS
@@ -118,7 +118,7 @@ Para correr a app com Firebase e IA reais, segue [backend/README.md](backend/REA
 | Dados | PostgreSQL (JSONB para listas pequenas) |
 | Autenticação | Firebase Auth (email e Google) |
 | IA | Claude, com saída estruturada por JSON Schema |
-| Infraestrutura | Docker Compose, Nginx, deploy por `git push`, GitHub Actions |
+| Infraestrutura | Docker Compose, Nginx, deploy por `git push`, GitLab CI |
 
 ## Testes
 
@@ -154,4 +154,4 @@ docs/             arquitetura e imagens
 
 ## Autoria
 
-Desenvolvido por [Milice Muhate](https://github.com/MiliceMuhate), com apoio do Claude Code.
+Desenvolvido por [Milice Muhate](https://gitlab.com/MiliceMuhate), com apoio do Claude Code.

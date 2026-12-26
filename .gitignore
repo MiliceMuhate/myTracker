@@ -92,3 +92,4 @@ dist/
 *.sql
 *.dump
 .claude/settings.local.json
+.cache/

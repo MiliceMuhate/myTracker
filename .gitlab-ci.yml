@@ -1,0 +1,31 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages: [verificar]
+
+backend:
+  stage: verificar
+  image: python:3.12-slim
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  cache:
+    key:
+      files: [backend/requirements.txt, backend/requirements-dev.txt]
+    paths: [.cache/pip]
+  script:
+    - cd backend
+    - pip install -r requirements-dev.txt
+    - pytest
+
+frontend:
+  stage: verificar
+  image: node:22-alpine
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.cache/npm]
+  script:
+    - npm ci --cache .cache/npm --prefer-offline
+    - npm run build

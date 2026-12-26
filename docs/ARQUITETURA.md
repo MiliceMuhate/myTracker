@@ -167,7 +167,7 @@ flowchart LR
     DEV["Commit em main"] -->|"hook post-commit"| BARE["Repositório git<br/>no servidor"]
     BARE -->|"hook post-receive"| BUILD["docker compose up --build"]
     BUILD --> MIG["Migrações Alembic"] --> RUN["App em produção"]
-    DEV -->|"push / pull request"| CI["GitHub Actions<br/>testes + build"]
+    DEV -->|"publicação no GitLab"| CI["GitLab CI<br/>testes + build"]
 ```
 
 O deploy e o CI são independentes: o CI avisa quando algo falha, mas não bloqueia o deploy.

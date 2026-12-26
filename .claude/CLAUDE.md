@@ -69,8 +69,8 @@ python scripts/migrate_from_firestore.py    # migração one-off Firestore → P
 ## Convenções rápidas
 
 - Língua da UI: **Português (PT)**
-- Backend com testes em `backend/tests/` (`pytest`, também no GitHub
-  Actions); frontend sem testes — verificar no browser com `npm run demo`
+- Backend com testes em `backend/tests/` (`pytest`, também no GitLab
+  CI); frontend sem testes — verificar no browser com `npm run demo`
 - O `README.md` e `docs/ARQUITETURA.md` são a montra pública do projeto:
   actualizá-los quando a arquitectura mudar
 - Ver [PATTERNS.md](PATTERNS.md) para mais convenções e padrões recorrentes
