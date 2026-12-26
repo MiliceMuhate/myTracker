@@ -352,12 +352,18 @@ async function saveBook() {
       finishDate: form.finishDate,
     }
 
-    const bookId = editingBook.value
-      ? (await store.update(editingBook.value.id, payload)).id
-      : (await store.add({ ...payload, notes: '' })).id
+    // O livro fica logo em edição: se o envio do PDF falhar, uma nova
+    // tentativa actualiza este livro em vez de criar outro.
+    editingBook.value = editingBook.value
+      ? await store.update(editingBook.value.id, payload)
+      : await store.add({ ...payload, notes: '' })
 
     if (pdfFile.value) {
-      await store.uploadPdf(bookId, pdfFile.value)
+      try {
+        await store.uploadPdf(editingBook.value.id, pdfFile.value)
+      } catch (err) {
+        throw new Error(`O livro foi guardado, mas o envio do PDF falhou: ${err.message}`)
+      }
     }
     closeModal()
   } catch (err) {
