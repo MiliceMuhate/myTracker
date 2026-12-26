@@ -7,3 +7,6 @@ backend
 *.md
 .env
 .env.example
+demo
+docs
+.github

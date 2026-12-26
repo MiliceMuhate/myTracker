@@ -34,6 +34,7 @@ Frontend (raiz do repo):
 npm run dev      # servidor de desenvolvimento (Vite)
 npm run build    # build de produção
 npm run preview  # pré-visualização do build
+npm run demo     # app + API com dados fictícios, sem Firebase nem IA (demo/)
 npm run deploy   # alternativa: rsync + ssh para o VPS (scripts/deploy-vps.sh)
 ```
 
@@ -44,6 +45,7 @@ Backend (`backend/`, ver `backend/README.md` para o setup completo):
 ```bash
 alembic upgrade head                        # aplicar migrações
 uvicorn app.main:app --reload               # servidor de desenvolvimento
+pytest                                      # testes (requirements-dev.txt)
 python scripts/migrate_from_firestore.py    # migração one-off Firestore → Postgres (histórico)
 ```
 
@@ -67,6 +69,8 @@ python scripts/migrate_from_firestore.py    # migração one-off Firestore → P
 ## Convenções rápidas
 
 - Língua da UI: **Português (PT)**
-- Sem testes automatizados (frontend nem backend) — verificar sempre
-  manualmente no browser / Swagger UI
+- Backend com testes em `backend/tests/` (`pytest`, também no GitHub
+  Actions); frontend sem testes — verificar no browser com `npm run demo`
+- O `README.md` e `docs/ARQUITETURA.md` são a montra pública do projeto:
+  actualizá-los quando a arquitectura mudar
 - Ver [PATTERNS.md](PATTERNS.md) para mais convenções e padrões recorrentes

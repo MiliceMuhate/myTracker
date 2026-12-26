@@ -70,8 +70,25 @@ node_modules/
 
 # Backend Python
 backend/.venv/
-backend/__pycache__/
-backend/**/__pycache__/
+__pycache__/
 backend/*.db
+.pytest_cache/
 backend/firebase-service-account.json
 backend/pdf_storage/
+
+# Build do frontend (gerado no Docker / `npm run build`)
+dist/
+
+# Segredos — nunca versionar (o repositório é público)
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*serviceAccount*.json
+*-adminsdk*.json
+*.sql
+*.dump
+.claude/settings.local.json
